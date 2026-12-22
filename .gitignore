@@ -14,6 +14,7 @@ TestResults/
 # Local notes and anything personal: indexes, media outside demo-media, secrets
 /PROGRESS.md
 .DS_Store
+*.sb-*
 *.sqlite
 *.sqlite-*
 *.photoslibrary/

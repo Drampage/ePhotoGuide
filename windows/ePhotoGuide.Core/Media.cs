@@ -1,4 +1,4 @@
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 /// <summary>A photo or video file. The path is its identifier.</summary>
 public sealed record MediaItem(string Path, bool IsVideo, double Modified, bool IsCloudOnly = false)

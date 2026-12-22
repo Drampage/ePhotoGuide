@@ -75,7 +75,7 @@ final class AppModel: ObservableObject {
     /// Имя файла включает модель: векторы разных моделей несовместимы.
     private static func indexFile(_ name: String) -> URL {
         URL.applicationSupportDirectory
-            .appending(path: Bundle.main.bundleIdentifier ?? "FotoPoisk")
+            .appending(path: Bundle.main.bundleIdentifier ?? "ePhotoGuide")
             .appending(path: "\(name)-siglip2-b16-256.sqlite")
     }
 

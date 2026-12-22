@@ -1,6 +1,6 @@
 using System.IO.Enumeration;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 /// <summary>Finds photos and videos in the folders the user picked, including subfolders.</summary>
 public static class FolderScanner

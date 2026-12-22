@@ -26,16 +26,16 @@ enum Main {
                 }.joined(separator: ", "))
             }
         default:
-            FotoPoiskApp.main()
+            PhotoGuideApp.main()
         }
     }
 }
 
-struct FotoPoiskApp: App {
+struct PhotoGuideApp: App {
     @StateObject private var app = AppModel(arguments: CommandLine.arguments)
 
     var body: some Scene {
-        Window(L("ФотоПоиск", "FotoPoisk"), id: "main") { ContentView(app: app) }
+        Window("ePhotoGuide", id: "main") { ContentView(app: app) }
             .defaultSize(width: 900, height: 700)
     }
 }

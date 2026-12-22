@@ -1,13 +1,13 @@
 using System.IO;
 using System.Text.Json;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
-/// <summary>Chosen folders, kept in %LocalAppData%\FotoPoisk next to the index.</summary>
+/// <summary>Chosen folders, kept in %LocalAppData%\ePhotoGuide next to the index.</summary>
 public sealed class Settings
 {
     public static string Directory { get; } =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FotoPoisk");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ePhotoGuide");
 
     private static string FilePath => Path.Combine(Directory, "settings.json");
 

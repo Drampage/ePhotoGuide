@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 /// <summary>
 /// Checks a finished build on its own demo files: real Windows decoding of photos and video,

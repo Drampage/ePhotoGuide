@@ -1,7 +1,7 @@
 using System.Numerics.Tensors;
 using Microsoft.ML.OnnxRuntime;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 /// <summary>SigLIP 2 on this computer: maps text and images into the same vector space.</summary>
 public sealed class Encoder : IDisposable

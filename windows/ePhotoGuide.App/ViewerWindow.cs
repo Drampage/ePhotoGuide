@@ -3,9 +3,9 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
-using static FotoPoisk.App;
+using static ePhotoGuide.App;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 /// <summary>Shows a photo or plays a video from the matching moment.</summary>
 public sealed class ViewerWindow : Window

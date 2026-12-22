@@ -1,4 +1,4 @@
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 public sealed record IndexProgress(int Done, int Total, int CloudOnly, int Failed);
 

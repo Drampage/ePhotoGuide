@@ -1,10 +1,10 @@
 #!/bin/zsh
-# Builds dist/FotoPoisk.app and packs it. Without SIGN_IDENTITY the archive is marked "unsigned".
+# Builds dist/ePhotoGuide.app and packs it. Without SIGN_IDENTITY the archive is marked "unsigned".
 # With SIGN_IDENTITY and NOTARY_PROFILE it is signed, notarized and stapled (see docs/RELEASING.md).
 set -euo pipefail
 cd "${0:A:h}/.."
-APP=dist/FotoPoisk.app
-NAME="FotoPoisk-$(<VERSION)-macos-arm64"
+APP=dist/ePhotoGuide.app
+NAME="ePhotoGuide-$(<VERSION)-macos-arm64"
 
 macos/build.sh
 if [[ -n ${SIGN_IDENTITY:-} && -n ${NOTARY_PROFILE:-} ]]; then

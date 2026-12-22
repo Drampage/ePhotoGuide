@@ -2,7 +2,7 @@ using System.Globalization;
 using System.IO;
 using System.Windows;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 public partial class App : Application
 {
@@ -28,7 +28,7 @@ public partial class App : Application
         }
         DispatcherUnhandledException += (_, args) =>
         {
-            MessageBox.Show(args.Exception.Message, "FotoPoisk", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(args.Exception.Message, "ePhotoGuide", MessageBoxButton.OK, MessageBoxImage.Error);
             args.Handled = true;
         };
         MainWindow = new MainWindow(Settings.Load());

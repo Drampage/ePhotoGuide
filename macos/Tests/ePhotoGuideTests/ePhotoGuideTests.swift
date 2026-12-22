@@ -1,13 +1,13 @@
 import Foundation
 import Photos
 import Testing
-@testable import FotoPoisk
+@testable import ePhotoGuide
 
 // The tests use the models inside the built app: run ./build.sh first, then swift test.
 // They never open the real photo library.
 private let root = URL(filePath: #filePath).appending(path: "../../../..").standardizedFileURL
 private let demoFolder = root.appending(path: "demo-media")
-private let appPath = ProcessInfo.processInfo.environment["FOTOPOISK_APP"] ?? root.appending(path: "dist/FotoPoisk.app").path
+private let appPath = ProcessInfo.processInfo.environment["EPHOTOGUIDE_APP"] ?? root.appending(path: "dist/ePhotoGuide.app").path
 private let sharedEncoder = Task {
     try Encoder(modelDirectory: URL(filePath: appPath).appending(path: "Contents/Resources/Model"))
 }
@@ -27,7 +27,7 @@ private func makeSearch(_ source: MediaSource, file: URL? = nil) -> MediaSearch 
 }
 
 private func withTemporaryFolder(_ body: (URL) async throws -> Void) async throws {
-    let folder = FileManager.default.temporaryDirectory.appending(path: "FotoPoiskTests-\(UUID().uuidString)")
+    let folder = FileManager.default.temporaryDirectory.appending(path: "ePhotoGuideTests-\(UUID().uuidString)")
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: folder) }
     try await body(folder)

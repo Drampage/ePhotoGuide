@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 /// <summary>Reads shared/search-cases.json, the same checks the macOS tests use.</summary>
 public sealed record SearchCases(SearchCases.Case[] Photos, SearchCases.Case[] Videos)

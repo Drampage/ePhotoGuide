@@ -8,7 +8,7 @@ using Windows.Storage;
 using Windows.Storage.Streams;
 using BitmapDecoder = Windows.Graphics.Imaging.BitmapDecoder;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 /// <summary>
 /// Decodes photos and video frames with the codecs built into Windows.

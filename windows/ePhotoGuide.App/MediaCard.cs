@@ -1,9 +1,9 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Media;
-using static FotoPoisk.App;
+using static ePhotoGuide.App;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 /// <summary>One tile in the grid.</summary>
 public sealed class MediaCard(MediaItem item, SearchHit? hit, int? position) : INotifyPropertyChanged

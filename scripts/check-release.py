@@ -35,7 +35,7 @@ def files(paths):
     if not paths:
         listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, check=True)
         for name in filter(None, listed.stdout.decode().split("\0")):
-            yield name, (ROOT / name).read_bytes()
+            if (ROOT / name).exists(): yield name, (ROOT / name).read_bytes()
     for path in map(pathlib.Path, paths):
         if path.suffix == ".zip":
             with zipfile.ZipFile(path) as archive:
@@ -50,5 +50,8 @@ count, problems = 0, []
 for name, data in files(sys.argv[1:]):
     count += 1
     problems += [f"{name}: {problem}" for problem in dict.fromkeys(check(name, data))]
+    # The repository holds text and the demo media, nothing else.
+    if not sys.argv[1:] and b"\0" in data and pathlib.PurePosixPath(name).suffix.lower() not in MEDIA:
+        problems.append(f"{name}: unexpected binary file")
 print("\n".join(problems) or f"OK, {count} files checked")
 sys.exit(bool(problems))

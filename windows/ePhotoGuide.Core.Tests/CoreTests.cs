@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 using SkiaSharp;
 using Xunit;
 
-namespace FotoPoisk.Tests;
+namespace ePhotoGuide.Tests;
 
 /// <summary>Runs on any system. Real Windows decoding is covered by the app's --self-test.</summary>
 public sealed class CoreTests : IDisposable
@@ -11,7 +11,7 @@ public sealed class CoreTests : IDisposable
     private static readonly string Demo = Path.Combine(Root, "demo-media");
     private static readonly Lazy<Encoder> SharedEncoder = new(() => new Encoder(Path.Combine(Root, "models/windows")));
 
-    private readonly string _folder = Directory.CreateTempSubdirectory("FotoPoiskTests-").FullName;
+    private readonly string _folder = Directory.CreateTempSubdirectory("ePhotoGuideTests-").FullName;
     private string IndexFile => Path.Combine(_folder, "index.sqlite");
 
     private static string SourceDirectory([CallerFilePath] string path = "") => Path.GetDirectoryName(path)!;

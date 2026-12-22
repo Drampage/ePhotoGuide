@@ -1,7 +1,7 @@
 using System.Text;
 using System.Text.Json;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 /// <summary>Gemma tokenizer (BPE with byte fallback) that SigLIP 2 was trained with.</summary>
 public sealed class Tokenizer

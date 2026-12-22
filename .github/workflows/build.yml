@@ -28,20 +28,20 @@ jobs:
         shell: bash
         run: scripts/fetch-models.sh windows
       - name: Core tests
-        run: dotnet run --project windows/FotoPoisk.Core.Tests -c Release
+        run: dotnet run --project windows/ePhotoGuide.Core.Tests -c Release
       - name: Publish and pack
         run: |
           $version = (Get-Content VERSION).Trim()
-          dotnet publish windows/FotoPoisk.App -c Release -o dist/FotoPoisk
-          Compress-Archive dist/FotoPoisk "dist/FotoPoisk-$version-windows-x64-unsigned.zip"
+          dotnet publish windows/ePhotoGuide.App -c Release -o dist/ePhotoGuide
+          Compress-Archive dist/ePhotoGuide "dist/ePhotoGuide-$version-windows-x64-unsigned.zip"
       - name: Install Media Foundation if the runner lacks it
         run: |
           if (-not (Get-WindowsFeature Server-Media-Foundation).Installed) { Install-WindowsFeature Server-Media-Foundation }
       - name: Self-test of the packed app with its network blocked
         run: |
-          Expand-Archive (Get-Item dist/FotoPoisk-*.zip).FullName -DestinationPath unpacked
-          $exe = (Resolve-Path unpacked/FotoPoisk/FotoPoisk.exe).Path
-          New-NetFirewallRule -DisplayName FotoPoisk -Direction Outbound -Program $exe -Action Block | Out-Null
+          Expand-Archive (Get-Item dist/ePhotoGuide-*.zip).FullName -DestinationPath unpacked
+          $exe = (Resolve-Path unpacked/ePhotoGuide/ePhotoGuide.exe).Path
+          New-NetFirewallRule -DisplayName ePhotoGuide -Direction Outbound -Program $exe -Action Block | Out-Null
           New-Item -ItemType Directory -Force report | Out-Null
           $arguments = "--self-test", "$PWD\shared\search-cases.json", "$PWD\report\report.txt", "$PWD\report\window.png"
           $process = Start-Process $exe -ArgumentList $arguments -PassThru
@@ -49,7 +49,7 @@ jobs:
           Get-Content report/report.txt
           if ($process.ExitCode -ne 0) { throw "The self-test failed" }
       - name: Check the archive for personal data
-        run: python scripts/check-release.py (Get-Item dist/FotoPoisk-*.zip).FullName
+        run: python scripts/check-release.py (Get-Item dist/ePhotoGuide-*.zip).FullName
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -78,5 +78,5 @@ jobs:
       - name: Search with the network blocked
         run: >
           sandbox-exec -p '(version 1)(allow default)(deny network*)'
-          dist/FotoPoisk.app/Contents/MacOS/FotoPoisk --search demo-media "красное платье" "pizza"
-      - run: python3 scripts/check-release.py dist/FotoPoisk-*.zip
+          dist/ePhotoGuide.app/Contents/MacOS/ePhotoGuide --search demo-media "красное платье" "pizza"
+      - run: python3 scripts/check-release.py dist/ePhotoGuide-*.zip

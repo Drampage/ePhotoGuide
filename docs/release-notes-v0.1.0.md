@@ -1,4 +1,4 @@
-# FotoPoisk 0.1.0
+# ePhotoGuide 0.1.0
 
 The first release: find photos and videos by describing them in English or Russian, entirely on your computer.
 
@@ -10,9 +10,10 @@ The first release: find photos and videos by describing them in English or Russi
 
 **Downloads**
 
-- `FotoPoisk-0.1.0-macos-arm64-unsigned.zip`: macOS 15 or later, Apple silicon. Not signed with a Developer ID and not
+- `ePhotoGuide-0.1.0-macos-arm64-unsigned.zip`: macOS 15 or later, Apple silicon. Not signed with a Developer ID and not
   notarized, so macOS asks you to allow it in System Settings → Privacy & Security.
-- `FotoPoisk-0.1.0-windows-x64-unsigned.zip`: Windows 10 (2004) or later, x64. Preview, not signed.
+- `ePhotoGuide-0.1.0-windows-x64-unsigned.zip`: Windows 10 (2004) or later, x64. Preview: checked automatically,
+  not yet by hand. Not signed.
 - `SHA256SUMS.txt`: checksums
 
 **Known limits**

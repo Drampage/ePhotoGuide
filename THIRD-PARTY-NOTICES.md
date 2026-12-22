@@ -1,6 +1,6 @@
 # Third-party notices
 
-The code of FotoPoisk is under the MIT License (see `LICENSE`). The parts below have their own licenses.
+The code of ePhotoGuide is under the MIT License (see `LICENSE`). The parts below have their own licenses.
 
 ## Model (both platforms)
 

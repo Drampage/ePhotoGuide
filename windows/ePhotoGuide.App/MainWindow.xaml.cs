@@ -4,9 +4,9 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Microsoft.Win32;
-using static FotoPoisk.App;
+using static ePhotoGuide.App;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 public partial class MainWindow : Window
 {
@@ -163,7 +163,7 @@ public partial class MainWindow : Window
         var answer = MessageBox.Show(this,
             L("Очистить индекс? Фото и видео останутся на месте, но для поиска их придётся обработать заново.",
                 "Clear the index? Your photos and videos stay untouched, but have to be processed again before you can search."),
-            "FotoPoisk", MessageBoxButton.OKCancel, MessageBoxImage.Question);
+            "ePhotoGuide", MessageBoxButton.OKCancel, MessageBoxImage.Question);
         if (answer != MessageBoxResult.OK) return;
         await CancelWorkAsync();
         if (_index is { } index)

@@ -2,7 +2,7 @@ using System.Numerics.Tensors;
 using System.Runtime.InteropServices;
 using Microsoft.Data.Sqlite;
 
-namespace FotoPoisk;
+namespace ePhotoGuide;
 
 /// <summary>
 /// Vectors of photos and video frames: in memory for search and in an SQLite file on this computer.

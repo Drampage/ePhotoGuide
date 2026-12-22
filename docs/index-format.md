@@ -3,7 +3,7 @@
 Both apps keep one SQLite file per source, on the user's computer only:
 
 - macOS: `~/Library/Application Support/<bundle id>/photos-siglip2-b16-256.sqlite` and `folders-siglip2-b16-256.sqlite`
-- Windows: `%LocalAppData%\FotoPoisk\folders-siglip2-b16-256-onnx.sqlite`
+- Windows: `%LocalAppData%\ePhotoGuide\folders-siglip2-b16-256-onnx.sqlite`
 
 | Table | Columns |
 |---|---|

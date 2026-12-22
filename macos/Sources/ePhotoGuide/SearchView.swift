@@ -119,8 +119,8 @@ private struct AccessDeniedView: View {
         ContentUnavailableView {
             Label(L("Нет доступа к «Фото»", "No access to Photos"), systemImage: "photo.badge.exclamationmark")
         } description: {
-            Text(L("Включите «ФотоПоиск» в разделе «Конфиденциальность и безопасность» → «Фото» и вернитесь сюда. Папки и демо работают без этого доступа.",
-                   "Turn on FotoPoisk in Privacy & Security → Photos, then come back. Folders and the demo work without it."))
+            Text(L("Включите «ePhotoGuide» в разделе «Конфиденциальность и безопасность» → «Фото» и вернитесь сюда. Папки и демо работают без этого доступа.",
+                   "Turn on ePhotoGuide in Privacy & Security → Photos, then come back. Folders and the demo work without it."))
         } actions: {
             Link(L("Открыть Системные настройки", "Open System Settings"),
                  destination: URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Photos")!)
