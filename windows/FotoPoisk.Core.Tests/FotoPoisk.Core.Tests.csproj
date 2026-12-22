@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>FotoPoisk.Tests</RootNamespace>
+    <PathMap /> <!-- the tests find demo-media next to their own source file -->
+    <NoWarn>$(NoWarn);xUnit1051</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
+    <ProjectReference Include="../FotoPoisk.Core/FotoPoisk.Core.csproj" />
+  </ItemGroup>
+</Project>

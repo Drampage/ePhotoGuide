@@ -1,0 +1,27 @@
+{
+  "photos": [
+    { "query": "кожаная куртка", "expected": "leather_jacket.jpg", "within": 2 },
+    { "query": "leather jacket", "expected": "leather_jacket.jpg", "within": 2 },
+    { "query": "джинсовая куртка", "expected": "denim_jacket.jpg" },
+    { "query": "denim jacket", "expected": "denim_jacket.jpg" },
+    { "query": "красный пуховик", "expected": "anorak.jpg" },
+    { "query": "red puffer jacket", "expected": "anorak.jpg" },
+    { "query": "длинное кожаное пальто", "expected": "leather_coat.jpg" },
+    { "query": "long leather coat", "expected": "leather_coat.jpg" },
+    { "query": "красное платье", "expected": "red_dress.jpg" },
+    { "query": "red dress", "expected": "red_dress.jpg" },
+    { "query": "зелёное платье", "expected": "green_dress.jpg" },
+    { "query": "green dress", "expected": "green_dress.jpg" },
+    { "query": "белые сапоги", "expected": "white_boots.jpg" },
+    { "query": "white boots", "expected": "white_boots.jpg" },
+    { "query": "собака", "expected": "golden_retriever.jpg" },
+    { "query": "a mountain lake", "expected": "mountain_lake.jpg" }
+  ],
+  "videos": [
+    { "query": "горное озеро", "expected": "demo_video.mp4", "from": 0, "to": 5 },
+    { "query": "pizza", "expected": "demo_video.mp4", "from": 5, "to": 10 },
+    { "query": "кожаная куртка", "expected": "demo_video.mp4", "from": 10, "to": 15 },
+    { "query": "leather jacket", "expected": "demo_video.mp4", "from": 10, "to": 15 },
+    { "query": "bicycles in the street", "expected": "demo_video.mp4", "from": 15, "to": 20 }
+  ]
+}

@@ -1,0 +1,82 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/cache@v6
+        with:
+          path: models/windows
+          key: models-windows-${{ hashFiles('scripts/fetch-models.sh') }}
+      - name: Fetch the model
+        shell: bash
+        run: scripts/fetch-models.sh windows
+      - name: Core tests
+        run: dotnet run --project windows/FotoPoisk.Core.Tests -c Release
+      - name: Publish and pack
+        run: |
+          $version = (Get-Content VERSION).Trim()
+          dotnet publish windows/FotoPoisk.App -c Release -o dist/FotoPoisk
+          Compress-Archive dist/FotoPoisk "dist/FotoPoisk-$version-windows-x64-unsigned.zip"
+      - name: Install Media Foundation if the runner lacks it
+        run: |
+          if (-not (Get-WindowsFeature Server-Media-Foundation).Installed) { Install-WindowsFeature Server-Media-Foundation }
+      - name: Self-test of the packed app with its network blocked
+        run: |
+          Expand-Archive (Get-Item dist/FotoPoisk-*.zip).FullName -DestinationPath unpacked
+          $exe = (Resolve-Path unpacked/FotoPoisk/FotoPoisk.exe).Path
+          New-NetFirewallRule -DisplayName FotoPoisk -Direction Outbound -Program $exe -Action Block | Out-Null
+          New-Item -ItemType Directory -Force report | Out-Null
+          $arguments = "--self-test", "$PWD\shared\search-cases.json", "$PWD\report\report.txt", "$PWD\report\window.png"
+          $process = Start-Process $exe -ArgumentList $arguments -PassThru
+          if (-not $process.WaitForExit(300000)) { $process.Kill(); throw "The self-test timed out" }
+          Get-Content report/report.txt
+          if ($process.ExitCode -ne 0) { throw "The self-test failed" }
+      - name: Check the archive for personal data
+        run: python scripts/check-release.py (Get-Item dist/FotoPoisk-*.zip).FullName
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows-report
+          path: report
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows-x64
+          path: dist/*.zip
+          compression-level: 0
+          retention-days: 7
+
+  macos:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: models/macos/download
+          key: models-macos-${{ hashFiles('scripts/fetch-models.sh') }}
+      - run: scripts/fetch-models.sh macos
+      - run: scripts/package-macos.sh
+      - run: macos/test.sh
+      - name: Search with the network blocked
+        run: >
+          sandbox-exec -p '(version 1)(allow default)(deny network*)'
+          dist/FotoPoisk.app/Contents/MacOS/FotoPoisk --search demo-media "красное платье" "pizza"
+      - run: python3 scripts/check-release.py dist/FotoPoisk-*.zip

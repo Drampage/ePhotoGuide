@@ -1,0 +1,35 @@
+# Build output and release archives
+/dist/
+/build/
+.build/
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+
+# Models: large, fetched by scripts/fetch-models.sh
+/models/
+
+# Local notes and anything personal: indexes, media outside demo-media, secrets
+/PROGRESS.md
+.DS_Store
+*.sqlite
+*.sqlite-*
+*.photoslibrary/
+.env
+.env.*
+*.p8
+*.p12
+*.pfx
+*.cer
+*.mobileprovision
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[hH][eE][iI][cC]
+*.[mM][oO][vV]
+*.[mM][pP]4
+!/demo-media/*.jpg
+!/demo-media/demo_video.mp4
+!/docs/images/*.png
